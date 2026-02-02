@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>后台管理 — 泸沽湖向日葵·旅行祕境 Villa（P0）</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">后台管理</div>
+    <nav class="nav">
+      <a href="index.html#home">返回小程序</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page">
+      <h2>仪表盘</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="metric">
+            <span class="metric-title">今日订单</span>
+            <span id="metric-orders" class="metric-value">0</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="metric">
+            <span class="metric-title">今日收入</span>
+            <span id="metric-revenue" class="metric-value">¥0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <h2>房态与价格</h2>
+      <div id="admin-rooms" class="cards"></div>
+      <div class="card">
+        <h3>新增/编辑房型</h3>
+        <form id="room-form" class="form">
+          <div class="form-row">
+            <label>房型名称</label>
+            <input type="text" id="room-name" required />
+          </div>
+          <div class="form-row">
+            <label>景观</label>
+            <select id="room-view">
+              <option value="lake">湖景</option>
+              <option value="mountain">山景</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>可住人数</label>
+            <input type="number" id="room-capacity" min="1" value="2" />
+          </div>
+          <div class="form-row">
+            <label>基础价</label>
+            <input type="number" id="room-price" min="0" value="399" />
+          </div>
+          <div class="form-row">
+            <label>基础库存</label>
+            <input type="number" id="room-inventory" min="0" value="2" />
+          </div>
+          <button class="btn primary" type="submit">保存房型</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page">
+      <h2>订单管理</h2>
+      <div id="admin-orders" class="cards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>原型版本：P0</span>
+    <span class="muted">仅用于管理流程演示</span>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

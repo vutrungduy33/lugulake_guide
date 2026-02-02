@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+BASEDIR=$(cd "$(dirname "$0")"; pwd)
+WRAPPER_JAR="$BASEDIR/.mvn/wrapper/maven-wrapper.jar"
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+  JAVA_CMD="$JAVA_HOME/bin/java"
+elif [ -x "/mnt/c/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe" ]; then
+  JAVA_CMD="/mnt/c/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe"
+else
+  JAVA_CMD="java"
+fi
+exec "$JAVA_CMD" -Dmaven.multiModuleProjectDirectory="$BASEDIR" -classpath "$WRAPPER_JAR" org.apache.maven.wrapper.MavenWrapperMain "$@"

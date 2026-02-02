@@ -326,6 +326,12 @@
 | 券核销率 | 券使用效率 | `coupon_used` / `coupon_claim` |
 | 触达点击率 | 触达效果 | `campaign_click` / `campaign_sent` |
 
+## 14. P0 原型实现说明（已完成）
+
+- **运行方式**：见 `prototype/README.md`，基于浏览器 LocalStorage 可直接运行。  
+- **覆盖范围**：房型/房态/价格展示、订单创建/取消、模拟支付、后台订单与房态查看。  
+- **差异说明**：原型为纯前端演示，未接入真实支付/数据库；与正式系统功能口径一致，便于后续替换为 Java/Spring + MySQL 实现。  
+
 ## 9. 相关文档
 - 信息架构：`docs/IA.md`
 - 关键流程：`docs/Flows.md`
@@ -336,3 +342,6 @@
 - MVP 原型页：`docs/Prototype.md`
 - Sprint Backlog：`docs/Backlog.md`
 - 埋点与报表：`docs/Analytics.md`
+- P0 可运行原型：`prototype/README.md`
+- Spring Boot 后端：`backend/README.md`
+- CI/CD 部署：`docs/CI-CD.md`

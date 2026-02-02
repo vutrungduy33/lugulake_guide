@@ -50,8 +50,8 @@
     "name": "湖景大床",
     "viewType": "lake",
     "capacity": 2,
-    "priceFrom": 399,
-    "cover": "https://..."
+    "basePrice": 399,
+    "baseInventory": 2
   }
 ]
 ```
@@ -87,9 +87,20 @@
 **响应**
 ```json
 {
-  "orderId": 90001,
+  "id": 90001,
+  "roomId": 11,
+  "roomName": "湖景大床",
+  "checkinDate": "2026-02-01",
+  "checkoutDate": "2026-02-03",
+  "guests": 2,
+  "contactName": "张三",
+  "contactPhone": "13800000000",
+  "arriveTime": "18:00",
+  "note": "需要婴儿床",
   "status": "pending_payment",
-  "amount": 858
+  "totalAmount": 858,
+  "createdAt": "2026-01-30T18:30:00",
+  "source": "direct"
 }
 ```
 
@@ -97,14 +108,9 @@
 **响应**
 ```json
 {
-  "paymentId": 70001,
-  "payParams": {
-    "timeStamp": "xxx",
-    "nonceStr": "xxx",
-    "package": "prepay_id=xxx",
-    "signType": "RSA",
-    "paySign": "xxx"
-  }
+  "orderId": 90001,
+  "status": "paid",
+  "amount": 858
 }
 ```
 
@@ -203,4 +209,24 @@
 **响应**
 ```json
 { "reviewId": 40001 }
+```
+
+## 7) 后台订单状态流转
+
+### `POST /api/admin/orders/{id}/checkin`
+**响应**
+```json
+{
+  "id": 90001,
+  "status": "checked_in"
+}
+```
+
+### `POST /api/admin/orders/{id}/complete`
+**响应**
+```json
+{
+  "id": 90001,
+  "status": "completed"
+}
 ```
